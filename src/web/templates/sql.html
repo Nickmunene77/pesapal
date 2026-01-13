@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}SQL Interface - Pesapal RDBMS Demo{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4>Direct SQL Interface</h4>
+                <small class="text-muted">Execute SQL commands directly against the database</small>
+            </div>
+            <div class="card-body">
+                <form method="POST" class="mb-4">
+                    <div class="mb-3">
+                        <label for="sql" class="form-label">SQL Query</label>
+                        <textarea class="form-control" id="sql" name="sql" rows="4"
+                                  placeholder="Enter your SQL query here...">{{ request.form.sql if request.form.sql else '' }}</textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Execute Query</button>
+                </form>
+
+                {% if error %}
+                    <div class="alert alert-danger">
+                        <strong>Error:</strong> {{ error }}
+                    </div>
+                {% endif %}
+
+                {% if result %}
+                    <div class="card">
+                        <div class="card-header">
+                            <h5>Query Results</h5>
+                        </div>
+                        <div class="card-body">
+                            {% if result %}
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-hover">
+                                        <thead>
+                                            <tr>
+                                                {% for key in result[0].keys() %}
+                                                    <th>{{ key }}</th>
+                                                {% endfor %}
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for row in result %}
+                                                <tr>
+                                                    {% for value in row.values() %}
+                                                        <td>{{ value }}</td>
+                                                    {% endfor %}
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <p class="text-muted mt-2">{{ result|length }} row(s) returned</p>
+                            {% else %}
+                                <p class="text-muted">No results found.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5>Example Queries</h5>
+            </div>
+            <div class="card-body">
+                <p>Try these example SQL queries:</p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Data Manipulation</h6>
+                        <ul class="list-unstyled">
+                            <li><code>SELECT * FROM tasks;</code></li>
+                            <li><code>INSERT INTO tasks (title, description) VALUES ('New Task', 'Description');</code></li>
+                            <li><code>UPDATE tasks SET status = 'completed' WHERE id = 1;</code></li>
+                            <li><code>DELETE FROM tasks WHERE id = 1;</code></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Schema Operations</h6>
+                        <ul class="list-unstyled">
+                            <li><code>CREATE TABLE test (id INTEGER PRIMARY KEY, name VARCHAR(100));</code></li>
+                            <li><code>CREATE INDEX idx_tasks_status ON tasks (status);</code></li>
+                            <li><code>DROP TABLE test;</code></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

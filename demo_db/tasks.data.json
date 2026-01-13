@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Complete project proposal",
+    "description": "Write and submit the Q1 project proposal",
+    "status": "in_progress",
+    "user_id": 1,
+    "id": 1
+  },
+  {
+    "title": "Review code changes",
+    "description": "Review pull requests for the new feature",
+    "status": "pending",
+    "user_id": 2,
+    "id": 2
+  },
+  {
+    "title": "Update documentation",
+    "description": "Update API documentation with new endpoints",
+    "status": "completed",
+    "user_id": 3,
+    "id": 3
+  }
+]

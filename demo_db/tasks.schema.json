@@ -1,0 +1,45 @@
+{
+  "name": "tasks",
+  "columns": {
+    "id": {
+      "type": "INTEGER",
+      "nullable": false,
+      "default": null,
+      "auto_increment": true
+    },
+    "title": {
+      "type": "VARCHAR(200)",
+      "nullable": false,
+      "default": null,
+      "auto_increment": false
+    },
+    "description": {
+      "type": "VARCHAR(500)",
+      "nullable": true,
+      "default": null,
+      "auto_increment": false
+    },
+    "status": {
+      "type": "VARCHAR(20)",
+      "nullable": true,
+      "default": "'pending'",
+      "auto_increment": false
+    },
+    "user_id": {
+      "type": "INTEGER",
+      "nullable": true,
+      "default": null,
+      "auto_increment": false
+    }
+  },
+  "constraints": [],
+  "indexes": [
+    {
+      "name": "idx_tasks_status",
+      "columns": [
+        "status"
+      ],
+      "unique": false
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}JOIN Demo - Pesapal RDBMS Demo{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h4>JOIN Operations Demo</h4>
+                <small class="text-muted">Demonstrating table joins with task assignments</small>
+            </div>
+            <div class="card-body">
+                <p>This demo shows how the RDBMS handles JOIN operations between multiple tables.</p>
+
+                <div class="alert alert-info">
+                    <strong>SQL Query Executed:</strong>
+                    <pre><code>SELECT tasks.title, tasks.status, users.name, users.email
+FROM tasks
+JOIN task_assignments ON tasks.id = task_assignments.task_id
+JOIN users ON task_assignments.user_id = users.id</code></pre>
+                </div>
+
+                {% if results %}
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Task Title</th>
+                                    <th>Status</th>
+                                    <th>Assigned User</th>
+                                    <th>User Email</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for result in results %}
+                                    <tr>
+                                        <td>{{ result['tasks.title'] }}</td>
+                                        <td>
+                                            <span class="badge bg-{{ 'success' if result['tasks.status'] == 'completed' else 'warning' if result['tasks.status'] == 'in_progress' else 'secondary' }}">
+                                                {{ result['tasks.status']|replace('_', ' ')|title }}
+                                            </span>
+                                        </td>
+                                        <td>{{ result['users.name'] }}</td>
+                                        <td>{{ result['users.email'] }}</td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-muted mt-2">{{ results|length }} assignment(s) found</p>
+                {% else %}
+                    <div class="alert alert-warning">
+                        <strong>No Results Found</strong>
+                        <p>Create some tasks and assignments to see JOIN results.</p>
+                        <a href="{{ url_for('index') }}" class="btn btn-primary">Create Tasks</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5>Database Schema</h5>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h6>Tasks Table</h6>
+                        <ul class="list-unstyled small">
+                            <li><code>id</code> - INTEGER PRIMARY KEY AUTO_INCREMENT</li>
+                            <li><code>title</code> - VARCHAR(200) NOT NULL</li>
+                            <li><code>description</code> - VARCHAR(500)</li>
+                            <li><code>status</code> - VARCHAR(20) DEFAULT 'pending'</li>
+                            <li><code>priority</code> - VARCHAR(10) DEFAULT 'medium'</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Users Table</h6>
+                        <ul class="list-unstyled small">
+                            <li><code>id</code> - INTEGER PRIMARY KEY AUTO_INCREMENT</li>
+                            <li><code>name</code> - VARCHAR(100) NOT NULL</li>
+                            <li><code>email</code> - VARCHAR(255) UNIQUE NOT NULL</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4">
+                        <h6>Task Assignments Table</h6>
+                        <ul class="list-unstyled small">
+                            <li><code>id</code> - INTEGER PRIMARY KEY AUTO_INCREMENT</li>
+                            <li><code>task_id</code> - INTEGER NOT NULL</li>
+                            <li><code>user_id</code> - INTEGER NOT NULL</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
